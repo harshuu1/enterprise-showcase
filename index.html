@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>H — Enterprise Application Showcase & Live Demo Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" id="brandMark">H</div>
+        <div class="brand-name-only" id="brandName">H</div>
+      </div>
+
+      <nav class="topbar-nav">
+        <a href="#catalogSection" class="nav-link">Selected Work</a>
+        <a href="#businessOfferSection" class="nav-link">How It Works</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="warmup-pill" id="warmupStatus" title="Pings demo servers in the background so they wake up before you open Live Preview">
+          <span class="status-dot warming"></span>
+          <span class="warmup-text">Checking demos...</span>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="openContactHeaderBtn" type="button">
+          <span>Let's Connect ↗</span>
+        </button>
+
+        <button class="btn btn-ghost btn-sm" id="manageCatalogBtn" type="button">
+          <span>Manage Apps</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle Light/Dark Mode">
+          <svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Editorial Split Hero -->
+    <section class="hero-band">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow">01 — CUSTOM ENTERPRISE STUDIO</div>
+          <h1 class="hero-title" id="heroHeadline">Custom Enterprise Applications. Built Around Your Business.</h1>
+          <p class="hero-subtitle" id="heroSubheadline">
+            The platforms below are live reference demos. Share your business requirements with our team—we build a working custom demo first. Love it? We close the deal. Otherwise, $0 cost.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalogSection" class="btn btn-outline btn-lg">Explore Demos</a>
+            <button type="button" class="btn btn-primary btn-lg" id="heroConnectBtn">Connect for Custom Build ↗</button>
+          </div>
+
+          <div class="hero-metrics" id="heroMetrics">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="stacked-deck" id="spotlightCard">
+            <!-- Dynamically populated stacked preview cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- On-Page Desktop + Mobile Live Device Stage -->
+    <section class="device-stage-band" id="deviceStageSection">
+      <div class="container">
+        <div class="section-header-row" style="margin-bottom:24px;">
+          <div>
+            <div class="eyebrow">02 — DESKTOP &amp; MOBILE LIVE PREVIEW</div>
+            <h2 class="stage-heading">Responsive Across Desktop &amp; Mobile. Live Inside This Page.</h2>
+          </div>
+          <p class="stage-sub">
+            Switch between Desktop and Mobile viewports and interact with the live portals directly inside this page.
+          </p>
+        </div>
+
+        <div class="stage-toolbar">
+          <div class="stage-tabs" id="stageAppTabs"></div>
+
+          <div class="stage-mode-group" role="group" aria-label="Device Layout">
+            <button type="button" class="stage-layout-btn active" data-stage-layout="both">Desktop + Mobile</button>
+            <button type="button" class="stage-layout-btn" data-stage-layout="desktop">Desktop</button>
+            <button type="button" class="stage-layout-btn" data-stage-layout="mobile">Mobile</button>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-sm" id="stageFullscreenBtn">Fullscreen Studio ↗</button>
+        </div>
+
+        <div class="stage-cred-bar" id="stageCredBar"></div>
+
+        <div class="devices-grid layout-both" id="devicesGrid">
+          <!-- Desktop Frame -->
+          <div class="device-desktop" id="desktopDevice">
+            <div class="device-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url" id="desktopUrlBar">https://medverse-1-rvcv.onrender.com</div>
+              <div class="chrome-tag">DESKTOP UI</div>
+            </div>
+            <div class="device-screen" id="desktopScreen"></div>
+          </div>
+
+          <!-- Mobile Frame -->
+          <div class="device-mobile" id="mobileDevice">
+            <div class="mobile-notch">
+              <span>9:41</span>
+              <span class="notch-pill"></span>
+              <span>MOBILE UI</span>
+            </div>
+            <div class="device-screen mobile-screen" id="mobileScreen"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Obsidian Dark Band: Selected Work / Reference Demos -->
+    <section class="dark-band" id="catalogSection">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow eyebrow-light">02 — SELECTED WORK &amp; LIVE DEMOS</div>
+            <h2 class="section-title-light">Interactive Reference Platforms</h2>
+          </div>
+          <p class="section-desc-light">
+            Every portal below can be tested live right inside this page. Use them as a reference—we tailor any vertical, workflow, and role matrix to your exact requirements.
+          </p>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="controls-bar">
+          <div class="category-pills" id="categoryPills"></div>
+          <div class="search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="searchInput" placeholder="Search apps, portals, or modules (e.g. EMR, NAAC, PTW)..." />
+          </div>
+        </div>
+
+        <!-- Applications Grid -->
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Light Band: Capabilities & Zero-Cost Process -->
+    <section class="light-band" id="businessOfferSection">
+      <div class="container">
+        <!-- Dynamically populated from apps.json -->
+      </div>
+    </section>
+
+    <!-- Bottom Dark Editorial CTA -->
+    <section class="cta-band">
+      <div class="container cta-band-inner">
+        <div>
+          <div class="eyebrow eyebrow-light">04 — START YOUR PROJECT</div>
+          <h2>Have a Requirement? Get a Working Demo at $0 Cost First.</h2>
+          <p>Tell us what you need—our team builds a custom demo for you to review. Close the deal only if you love it.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <button type="button" class="btn btn-light btn-lg" id="ctaConnectBtn">Connect for Business Requirements ↗</button>
+          <button type="button" class="btn btn-outline-light btn-lg" id="heroLaunchBtn">Launch Live Preview</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Preview Studio Modal -->
+  <div class="modal-backdrop hidden" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-studio glass">
+      <div class="preview-header">
+        <div class="preview-left">
+          <div class="preview-app-tabs" id="previewAppTabs">
+            <!-- App switcher tabs -->
+          </div>
+        </div>
+
+        <div class="preview-center">
+          <div class="viewport-switcher" role="group" aria-label="Viewport size">
+            <button type="button" class="vp-btn active" data-vp="desktop" title="Desktop View">Desktop</button>
+            <button type="button" class="vp-btn" data-vp="tablet" title="Tablet View (768px)">Tablet</button>
+            <button type="button" class="vp-btn" data-vp="mobile" title="Mobile View (390px)">Mobile</button>
+          </div>
+        </div>
+
+        <div class="preview-right">
+          <div class="cred-pill" id="credPill">
+            <span class="cred-label">Demo:</span>
+            <button type="button" class="copy-chip" id="copyEmailBtn" title="Copy demo email">
+              <span id="demoEmailText">admin@admin.com</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <button type="button" class="copy-chip" id="copyPassBtn" title="Copy demo password">
+              <span id="demoPassText">123456</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <button type="button" class="icon-btn" id="reloadFrameBtn" title="Reload Live Preview">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" id="openExternalBtn" href="#" target="_blank" rel="noopener noreferrer">
+            <span>Open in New Tab</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+          <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="Close Live Preview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-body">
+        <aside class="preview-sidebar" id="previewSidebar">
+          <div class="sidebar-head">
+            <h3 id="previewTitle">Application</h3>
+            <p id="previewSubtitle"></p>
+          </div>
+          <div class="sidebar-scroll" id="previewSidebarContent">
+            <!-- Portals & Module Groups -->
+          </div>
+        </aside>
+
+        <div class="preview-stage">
+          <div class="embed-notice">
+            <span>Tip: Render free-tier apps may take ~30s on first wake-up. If cross-origin framing or cookies block sign-in inside the embed, use <strong>Open in New Tab</strong>.</span>
+          </div>
+          <div class="frame-wrapper vp-desktop" id="frameWrapper">
+            <div class="frame-loader" id="frameLoader">
+              <div class="spinner"></div>
+              <p>Loading live application...</p>
+            </div>
+            <iframe id="liveIframe" title="Live Application Preview" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Module & Portal Explorer Modal -->
+  <div class="modal-backdrop hidden" id="detailsModal" role="dialog" aria-modal="true">
+    <div class="details-dialog glass">
+      <div class="details-header">
+        <div>
+          <span class="cat-badge" id="detailsCategory"></span>
+          <h2 id="detailsTitle"></h2>
+          <p id="detailsSubtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeDetailsBtn" aria-label="Close details">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="details-body" id="detailsBody">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="details-footer">
+        <button type="button" class="btn btn-primary" id="detailsLaunchBtn">Launch Live Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Catalog Modal -->
+  <div class="modal-backdrop hidden" id="manageModal" role="dialog" aria-modal="true">
+    <div class="details-dialog glass manage-dialog">
+      <div class="details-header">
+        <div>
+          <span class="cat-badge">Dynamic Data Config</span>
+          <h2>Manage Showcase Applications</h2>
+          <p>Edit <code>data/apps.json</code> directly or test changes live in your browser, then download the updated JSON.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeManageBtn" aria-label="Close manager">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="manage-body">
+        <textarea id="jsonEditor" spellcheck="false"></textarea>
+        <div class="manage-error hidden" id="jsonError"></div>
+      </div>
+      <div class="details-footer manage-footer">
+        <button type="button" class="btn btn-ghost" id="resetCatalogBtn">Reset to Default</button>
+        <div class="manage-actions-right">
+          <button type="button" class="btn btn-ghost" id="downloadJsonBtn">Download apps.json</button>
+          <button type="button" class="btn btn-primary" id="applyJsonBtn">Apply Changes Live</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connect / Business Requirements Modal -->
+  <div class="modal-backdrop hidden" id="contactModal" role="dialog" aria-modal="true">
+    <div class="details-dialog glass">
+      <div class="details-header">
+        <div>
+          <span class="cat-badge">Zero-Cost Custom Demo</span>
+          <h2>Connect for Business Requirements</h2>
+          <p>Share your requirements. Our team will build a working demo for you—pay nothing if you don't proceed.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeContactBtn" aria-label="Close contact dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="contactForm" class="details-body">
+        <div class="contact-quick-links" id="contactQuickLinks"></div>
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Your Name</span>
+            <input type="text" id="reqName" required placeholder="e.g. Rahul Sharma" />
+          </label>
+          <label class="form-field">
+            <span>Company / Organization</span>
+            <input type="text" id="reqCompany" placeholder="e.g. Apex Healthcare Group" />
+          </label>
+        </div>
+        <label class="form-field">
+          <span>Application Type / Reference Demo</span>
+          <input type="text" id="reqType" placeholder="e.g. Custom Hospital ERP (like MedVerse), Logistics, CRM..." />
+        </label>
+        <label class="form-field">
+          <span>Business Requirements</span>
+          <textarea id="reqDetails" rows="4" required placeholder="Describe the roles, workflows, dashboards, or integrations you need..."></textarea>
+        </label>
+        <div class="details-footer" style="padding:12px 0 0; border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn btn-ghost" id="copyReqBtn">Copy Inquiry Text</button>
+          <button type="submit" class="btn btn-primary">Send via Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
