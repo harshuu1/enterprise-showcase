@@ -135,7 +135,8 @@ export default function App() {
     ];
   }, [apps]);
 
-  const brandName = brand.name || 'H';
+  const brandName = brand.name || 'Nirvex';
+  const brandTagline = brand.tagline || 'From Vision to Creation';
   const detailsApp = apps.find((a) => a.id === detailsAppId) || null;
 
   return (
@@ -144,7 +145,10 @@ export default function App() {
         <div className="container topbar-inner">
           <div className="brand-group">
             <div className="brand-mark">{brandName.charAt(0).toUpperCase()}</div>
-            <div className="brand-name-only">{brandName}</div>
+            <div>
+              <div className="brand-name-only">{brandName}</div>
+              {brandTagline && <div className="brand-tagline">{brandTagline}</div>}
+            </div>
           </div>
 
           <nav className="topbar-nav">
