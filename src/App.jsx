@@ -144,11 +144,7 @@ export default function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="brand-group">
-            <div className="brand-mark">{brandName.charAt(0).toUpperCase()}</div>
-            <div>
-              <div className="brand-name-only">{brandName}</div>
-              {brandTagline && <div className="brand-tagline">{brandTagline}</div>}
-            </div>
+            <img src="/logo.png" alt={brandName} className="brand-logo" />
           </div>
 
           <nav className="topbar-nav">

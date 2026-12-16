@@ -92,6 +92,19 @@ body {
   gap: 10px;
 }
 
+.brand-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+[data-theme="dark"] .brand-logo {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
 .brand-mark {
   width: 34px;
   height: 34px;
