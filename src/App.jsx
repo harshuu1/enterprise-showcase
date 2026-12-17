@@ -94,6 +94,15 @@ export default function App() {
   const apps = catalog?.applications || [];
   const brand = catalog?.brand || {};
   const offer = catalog?.businessOffer;
+  const contactConfig = useMemo(() => {
+    const base = offer?.contact || {};
+    return {
+      ...base,
+      email: import.meta.env.VITE_CONTACT_EMAIL || base.email,
+      phone: import.meta.env.VITE_CONTACT_PHONE || base.phone,
+      whatsapp: import.meta.env.VITE_CONTACT_WHATSAPP || base.whatsapp
+    };
+  }, [offer]);
 
   const categories = useMemo(
     () => ['All', ...new Set(apps.map((a) => a.category))],
@@ -522,7 +531,7 @@ export default function App() {
 
       <ContactModal
         open={contactOpen}
-        contact={offer?.contact}
+        contact={contactConfig}
         onClose={() => setContactOpen(false)}
         onToast={showToast}
       />

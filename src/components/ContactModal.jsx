@@ -3,27 +3,61 @@ import { useState } from 'react';
 export default function ContactModal({ open, contact, onClose, onToast }) {
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
+  const [contactInfo, setContactInfo] = useState('');
   const [type, setType] = useState('');
   const [details, setDetails] = useState('');
+  const [sending, setSending] = useState(false);
 
   if (!open) return null;
 
   const c = contact || {};
   const buildText = () =>
-    `Name: ${name.trim()}\nCompany: ${company.trim()}\nApplication Type: ${type.trim()}\nRequirements:\n${details.trim()}`;
+    `Name: ${name.trim()}\nCompany: ${company.trim()}\nEmail / Phone: ${contactInfo.trim()}\nApplication Type: ${type.trim()}\nRequirements:\n${details.trim()}`;
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(buildText());
     onToast('Requirement details copied!');
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const email = c.email || 'contact@yourcompany.com';
+  const handleWhatsApp = () => {
+    if (!c.whatsapp) return;
+    const url = `https://wa.me/${c.whatsapp}?text=${encodeURIComponent(buildText())}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const openMailtoFallback = () => {
+    const email = c.email || 'harshawardhanjadhav222@gmail.com';
     const subject = encodeURIComponent('Custom Application Demo Request');
     const body = encodeURIComponent(buildText());
     window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
     onToast('Opening email client...');
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, company, contactInfo, type, details })
+      });
+      if (res.ok) {
+        onToast('Requirements sent! Our team will connect shortly.');
+        setName('');
+        setCompany('');
+        setContactInfo('');
+        setType('');
+        setDetails('');
+        onClose();
+        return;
+      }
+      openMailtoFallback();
+    } catch {
+      openMailtoFallback();
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -88,15 +122,27 @@ export default function ContactModal({ open, contact, onClose, onToast }) {
             </label>
           </div>
 
-          <label className="form-field">
-            <span>Application Type / Reference Demo</span>
-            <input
-              type="text"
-              value={type}
-              onChange={(e) => setType(e.target.value)}
-              placeholder="e.g. Custom Hospital ERP (like MedVerse), Logistics, CRM..."
-            />
-          </label>
+          <div className="form-grid">
+            <label className="form-field">
+              <span>Your Email or Phone</span>
+              <input
+                type="text"
+                required
+                value={contactInfo}
+                onChange={(e) => setContactInfo(e.target.value)}
+                placeholder="e.g. rahul@company.com / +91 98..."
+              />
+            </label>
+            <label className="form-field">
+              <span>Application Type / Reference Demo</span>
+              <input
+                type="text"
+                value={type}
+                onChange={(e) => setType(e.target.value)}
+                placeholder="e.g. Custom Hospital ERP (like MedVerse), CRM..."
+              />
+            </label>
+          </div>
 
           <label className="form-field">
             <span>Business Requirements</span>
@@ -109,12 +155,20 @@ export default function ContactModal({ open, contact, onClose, onToast }) {
             />
           </label>
 
-          <div className="details-footer" style={{ padding: '12px 0 0', borderTop: '1px solid var(--border-subtle)' }}>
+          <div
+            className="details-footer"
+            style={{ padding: '12px 0 0', borderTop: '1px solid var(--border-subtle)', flexWrap: 'wrap' }}
+          >
             <button type="button" className="btn btn-ghost" onClick={handleCopy}>
               Copy Inquiry Text
             </button>
-            <button type="submit" className="btn btn-primary">
-              Send via Email
+            {c.whatsapp && (
+              <button type="button" className="btn btn-ghost" onClick={handleWhatsApp}>
+                Send via WhatsApp
+              </button>
+            )}
+            <button type="submit" className="btn btn-primary" disabled={sending}>
+              {sending ? 'Sending...' : 'Send Requirements ↗'}
             </button>
           </div>
         </form>
