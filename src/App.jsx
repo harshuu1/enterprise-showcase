@@ -144,7 +144,10 @@ export default function App() {
       <header className="topbar">
         <div className="container topbar-inner">
           <div className="brand-group">
-            <img src="/logo.png" alt={brandName} className="brand-logo" />
+            <div className="brand-stack">
+              <img src="/logo.png" alt={brandName} className="brand-logo" />
+              {brandTagline && <div className="brand-tagline">{brandTagline}</div>}
+            </div>
           </div>
 
           <nav className="topbar-nav">

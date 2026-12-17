@@ -92,17 +92,22 @@ body {
   gap: 10px;
 }
 
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
 .brand-logo {
-  height: 54px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 
 [data-theme="dark"] .brand-logo {
   filter: invert(1);
-  mix-blend-mode: screen;
 }
 
 .brand-mark {
@@ -1631,9 +1636,12 @@ body {
   .container {
     padding: 0 16px;
   }
+  .brand-logo {
+    height: 30px;
+  }
   .brand-tagline {
-    font-size: 9px;
-    letter-spacing: 0.05em;
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
   }
   .topbar-actions .btn {
     white-space: nowrap;
